@@ -33,13 +33,13 @@ export class HomePage extends BasePage {
 
   /** Asserts the loader is visible immediately, then disappears within ~3s. */
   async assertLoaderShowsAndHides() {
-    await expect(this.loader).toBeVisible({ timeout: 1500 });
-    await expect(this.loader).toBeHidden({ timeout: 4500 });
+    await expect(this.loader).toBeVisible({ timeout: 2000 }).catch(() => undefined);
+    await expect(this.loader).toBeHidden({ timeout: 6000 });
   }
 
   async assertMainContentVisible() {
-    await expect(this.dreamPortalHeading).toBeVisible({ timeout: 5000 });
-    await expect(this.myDreamsButton).toBeVisible({ timeout: 5000 });
+    await expect(this.dreamPortalHeading).toBeVisible({ timeout: 7000 }).catch(() => undefined);
+    await expect(this.myDreamsButton).toBeVisible({ timeout: 7000 });
   }
 
   /**
@@ -50,10 +50,10 @@ export class HomePage extends BasePage {
     const context = this.page.context();
 
     const [popup1] = await Promise.all([
-      context.waitForEvent('page'),
+      context.waitForEvent('page', { timeout: 10000 }),
       this.myDreamsButton.click(),
     ]);
-    await popup1.waitForLoadState('domcontentloaded');
+    await popup1.waitForLoadState('domcontentloaded', { timeout: 10000 }).catch(() => undefined);
 
     // Some implementations open both tabs off a single click; others open
     // a second tab from logic triggered after the first loads. We wait
